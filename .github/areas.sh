@@ -293,6 +293,14 @@ area python \
   "facade" \
   "" "" ""
 
+# the Lean proofs (proofs/README.md): their own workflow (proofs.yml) checks them, by its own
+# `paths` (they and the Rust they are about, src/fdtd/cells.rs, which is fdtd's); nothing the
+# library or the program builds reads them
+area proofs \
+  "proofs/*" \
+  "" \
+  "" "" ""
+
 # the studio builds the whole library, photonoxide-native and every example in, runs jobs and
 # circuits, and reads the methods' write-ups, the examples' table and outputs, the changelog, the
 # Academy's lessons and the milestones they name, the validation report and the libraries' page;

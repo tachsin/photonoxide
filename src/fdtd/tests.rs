@@ -34,6 +34,14 @@ fn a_courant_number_above_one_or_a_bad_boundary_is_refused() {
 }
 
 #[test]
+fn a_grid_of_more_cells_than_a_usize_counts_is_refused() {
+    // 2 (usize::MAX / 2 + 2) wraps around to 2 cells
+    let g = grid([usize::MAX / 2 + 2, 2, 1], 0.05);
+    let e = Simulation::new(g, |_, _, _| 1.0, Boundaries::walls(), 0.9).unwrap_err();
+    assert!(e.to_string().contains("more than a usize counts"), "{e}");
+}
+
+#[test]
 fn the_leapfrogs_energy_is_conserved_in_a_conducting_box() {
     let drift = energy_drift();
     assert!(drift < 1e-12, "{drift}");

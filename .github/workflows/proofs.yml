@@ -1,0 +1,112 @@
+name: Proofs
+
+# The Lean proofs (proofs/README.md), on the pull requests and pushes to main that change them or
+# the Rust they are about, and by hand:
+#
+# - Lean proofs: `lake build` in proofs/, with Mathlib's built files from its cache and Aeneas's
+#   Lean library from its release. It fails on any `sorry`, and the proofs' `#guard_msgs` fail it
+#   when a theorem rests on an axiom beyond Lean's three.
+# - Lean model is current: Charon and Aeneas, at the versions proofs/extract.sh pins (Charon built
+#   from its commit, Aeneas's release binary), make proofs/Photonoxide/Cells.lean again from the
+#   Rust, and the job fails when it isn't the committed file: the model is made again with the
+#   code it models, in the same pull request.
+#
+# A draft runs nothing, as CI (AGENTS.md, "Draft until done"). The area map (.github/areas.sh)
+# names proofs/ an area of its own, which ci.yml runs nothing for.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "proofs/**"
+      - "src/fdtd/cells.rs"
+      - ".github/workflows/proofs.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "proofs/**"
+      - "src/fdtd/cells.rs"
+      - ".github/workflows/proofs.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: proofs-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean proofs
+    if: github.event.pull_request.draft != true || github.event.action == 'ready_for_review' || github.event.action == 'reopened'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan (proofs/lean-toolchain names Lean's version)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib's built files
+        working-directory: proofs
+        run: lake exe cache get
+      - name: lake build
+        working-directory: proofs
+        run: |
+          lake build 2>&1 | tee "$RUNNER_TEMP/build.log"
+          if grep -n "declaration uses 'sorry'" "$RUNNER_TEMP/build.log"; then
+            echo "::error::a proof or the model uses sorry"
+            exit 1
+          fi
+
+  model:
+    name: Lean model is current
+    if: github.event.pull_request.draft != true || github.event.action == 'ready_for_review' || github.event.action == 'reopened'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - name: The pinned versions
+        id: pins
+        run: |
+          charon=$(sed -n 's/^charon_version=".* (\([0-9a-f]*\))"$/\1/p' proofs/extract.sh)
+          aeneas=$(sed -n 's/^aeneas_version="aeneas \(.*\)"$/\1/p' proofs/extract.sh)
+          test -n "$charon" && test -n "$aeneas"
+          echo "charon=$charon" >> "$GITHUB_OUTPUT"
+          echo "aeneas=$aeneas" >> "$GITHUB_OUTPUT"
+      - name: Charon's source, at its commit
+        run: |
+          git clone --quiet https://github.com/AeneasVerif/charon "$RUNNER_TEMP/charon"
+          git -C "$RUNNER_TEMP/charon" checkout --quiet "${{ steps.pins.outputs.charon }}"
+          git -C "$RUNNER_TEMP/charon" submodule update --quiet --init --recursive
+      - name: Charon's nightly Rust (its rust-toolchain file)
+        working-directory: ${{ runner.temp }}/charon/charon
+        run: rustup toolchain install
+      - name: Charon, built before
+        id: charon-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ${{ runner.temp }}/charon/charon/target/release/charon
+            ${{ runner.temp }}/charon/charon/target/release/charon-driver
+          key: charon-${{ steps.pins.outputs.charon }}
+      - name: Build Charon
+        if: steps.charon-cache.outputs.cache-hit != 'true'
+        working-directory: ${{ runner.temp }}/charon/charon
+        run: cargo build --release --locked
+      - name: Aeneas's release
+        run: |
+          curl -sSfL "https://github.com/AeneasVerif/aeneas/releases/download/${{ steps.pins.outputs.aeneas }}/aeneas-linux-x86_64.tar.gz" | tar xz -C "$RUNNER_TEMP" aeneas
+          {
+            echo "CHARON=$RUNNER_TEMP/charon/charon/target/release/charon"
+            echo "AENEAS=$RUNNER_TEMP/aeneas"
+          } >> "$GITHUB_ENV"
+      - name: Make the model again
+        run: bash proofs/extract.sh
+      - name: It is the committed one
+        run: |
+          if ! git diff --exit-code proofs/Photonoxide/Cells.lean; then
+            echo "::error::proofs/Photonoxide/Cells.lean isn't what Charon and Aeneas make of the Rust: run just proofs-extract and commit it"
+            exit 1
+          fi

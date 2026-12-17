@@ -183,6 +183,19 @@ libraries:
 validate-backend backend:
     cargo run -p photonoxide-native --release --example validate -- {{backend}}
 
+# --- Proofs (proofs/README.md) ---
+
+# make the Lean model of the proved Rust again, with the pinned Charon and Aeneas (CHARON and
+# AENEAS, else on PATH): after any change to src/fdtd/cells.rs, in the same PR
+proofs-extract:
+    bash proofs/extract.sh
+
+# check the Lean proofs against the model: Mathlib's built files fetched, then `lake build`
+[working-directory: 'proofs']
+proofs:
+    lake exe cache get
+    lake build
+
 # --- Other codes, run here only (never in CI): docs/cross-code.md ---
 
 # openEMS against the quasi-TEM line, where openEMS is installed (PHOTONOXIDE_OPENEMS or PATH):
