@@ -199,16 +199,29 @@ checks their rows (and the report's head and list of cases); the release PR chec
 
 ## Rules
 
-- **Rust only, but for the Python bindings** ([docs/plans/bindings.md](docs/plans/bindings.md), #271).
+- **Rust only, but for the Python bindings and the Lean proofs** ([docs/plans/bindings.md](docs/plans/bindings.md), #271).
   - Python only in `python/`: the bindings (the `photonoxide` package for Python) and their
     tests. No Python helper scripts, no reference implementations,
     nothing else in Python, anywhere else.
+  - Lean only in `proofs/`: the models Aeneas generates and the proofs about them (the next
+    rule). Nothing else in Lean, and nothing in `proofs/` that the library or the program builds
+    or runs.
   - The library stays Rust only. The bindings wrap its façade, a small module of plain types, not
     the rest of the API.
   - The binding crate writes no `unsafe` itself, and keeps `#![forbid(unsafe_code)]`: PyO3 needs
     `unsafe`, in PyO3 and in what its macros expand to, and that is all the `unsafe` there is.
   - No C or Fortran dependencies: nothing linked at build time, and the library keeps
     `#![forbid(unsafe_code)]`.
+- **Proofs go through Charon, Aeneas and Lean, never Kani.** A property of the Rust code that is
+  proved, not only tested, is proved this way: Charon extracts the crate, Aeneas translates the
+  extract into a pure Lean model, and the theorem is stated and proved in Lean against that model.
+  - The Lean model is generated, never edited by hand: regenerate it with the code it models, in
+    the same PR, and name the Charon and Aeneas versions it was made with.
+  - Aeneas takes only part of Rust: integer and index arithmetic, ownership, loops. Its
+    floating-point support is limited, so a theorem about f64 numbers says what it assumes of
+    them (exact reals, or a stated model of rounding), and the tests still check the bits.
+  - A proof doesn't replace a test: an analytic test, a published result and a convergence test
+    are still what makes a solver done ("Validation before features").
 - **External libraries are optional backends, loaded at run time** ([docs/plans/backends.md](docs/plans/backends.md)).
   - Only through `photonoxide-native`, the one crate allowed `unsafe`. Never linked at build time, never redistributed, never GPL.
   - photonoxide's own solvers stay the default and the reference. A backend is checked against them before it is offered, and its speed counts only at equal accuracy.
