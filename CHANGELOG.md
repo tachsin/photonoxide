@@ -51,6 +51,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - *(examples)* Passoni's grating couplers searched in the paper's own design space, the grid study from 20 × 10 nm (part of #817) ([#869](https://github.com/tachsin/photonoxide/pull/869))
 - *(fdtd)* a run's setup hears its time limit and a stop and says how far it is, and a run cut off before its fields decay says so (part of #783) ([#871](https://github.com/tachsin/photonoxide/pull/871))
 - *(expr)* a product or quotient of unit powers past ±127 is an error, not a panic (closes #873) ([#874](https://github.com/tachsin/photonoxide/pull/874))
+- site-check reads the roadmap timeline's progress counts ([#782](https://github.com/tachsin/photonoxide/pull/782))
+- *(studio)* typing commits before the click, units shown in fields, honest labels (part of #783) ([#785](https://github.com/tachsin/photonoxide/pull/785))
+- the studio's tests stay under the Windows runner's memory (a followup of #795) ([#797](https://github.com/tachsin/photonoxide/pull/797))
 
 ### <!-- 4 -->Documentation
 
