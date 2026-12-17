@@ -280,6 +280,21 @@ fn join(a: Option<Dim>, b: Option<Dim>) -> Option<Dim> {
     }
 }
 
+/// The dimension length^`l` angle^`a`, or what is wrong when a power is past the ±127 a `Dim`
+/// holds.
+fn unit_powers(l: i32, a: i32) -> Result<Dim, String> {
+    let power = |what: &str, p: i32| match i8::try_from(p) {
+        Ok(p) if p != i8::MIN => Ok(p),
+        _ => Err(format!(
+            "{what}^{p} is beyond the powers a unit can have (±127)"
+        )),
+    };
+    Ok(Dim {
+        length: power("length", l)?,
+        angle: power("angle", a)?,
+    })
+}
+
 fn name(d: Option<Dim>) -> String {
     d.map_or("zero".to_owned(), Dim::name)
 }
@@ -374,14 +389,14 @@ impl Parser<'_> {
                     return Err(ExprError::at(t.col, "division by zero"));
                 }
                 (None, _, _) | (_, None, _) => None,
-                (Some(x), Some(y), Bin::Mul) => Some(Dim {
-                    length: x.length + y.length,
-                    angle: x.angle + y.angle,
-                }),
-                (Some(x), Some(y), _) => Some(Dim {
-                    length: x.length - y.length,
-                    angle: x.angle - y.angle,
-                }),
+                (Some(x), Some(y), op) => {
+                    let sign = if op == Bin::Mul { 1 } else { -1 };
+                    let (l, a) = (
+                        i32::from(x.length) + sign * i32::from(y.length),
+                        i32::from(x.angle) + sign * i32::from(y.angle),
+                    );
+                    Some(unit_powers(l, a).map_err(|m| ExprError::at(t.col, m))?)
+                }
             };
             if let (Bin::Div, Node::Num(v)) = (op, &b.node)
                 && *v == 0.0
@@ -490,12 +505,11 @@ impl Parser<'_> {
                             ));
                         }
                         let k = k as i32;
+                        let (l, a) = (i32::from(u.1.length) * k, i32::from(u.1.angle) * k);
+                        let dim = unit_powers(l, a).map_err(|m| ExprError::at(at, m))?;
                         return Ok(Typed {
                             node: Node::Num(v * portable::powi(u.2.apply(1.0), k)),
-                            dim: Some(Dim {
-                                length: u.1.length * k as i8,
-                                angle: u.1.angle * k as i8,
-                            }),
+                            dim: Some(dim),
                             col: t.col,
                         });
                     }

@@ -186,6 +186,31 @@ fn errors_point_at_the_column() {
 }
 
 #[test]
+fn unit_powers_past_127_are_an_error_not_a_panic() {
+    let dim = |text: &str| {
+        Expr::parse(text, &Scope::new())
+            .unwrap_or_else(|e| panic!("{text}: {e}"))
+            .dim()
+            .map(|d| (d.length, d.angle))
+    };
+    assert_eq!(dim("1 nm^100"), Some((100, 0)));
+    assert_eq!(dim("1 nm^100 * 1 nm^27"), Some((127, 0)));
+    assert_eq!(dim("1 rad^100 * 1 rad^27"), Some((0, 127)));
+    let cases = [
+        ("1 nm^100 * 1 nm^28", 10, "length^128"),
+        ("1 nm^-100 * 1 nm^-28", 11, "length^-128"),
+        ("1 nm^-100 / 1 nm^100", 11, "length^-200"),
+        ("1 rad^100 * 1 rad^28", 11, "angle^128"),
+        ("(1 rad)^-100 / 1 rad^28", 14, "angle^-128"),
+    ];
+    for (text, column, power) in cases {
+        let e = error(text);
+        let message = format!("{power} is beyond the powers a unit can have (±127)");
+        assert_eq!((e.column, e.message), (column, message), "{text}");
+    }
+}
+
+#[test]
 fn coordinates_and_parameters() {
     let p = Parameters::new(&[
         ("gap".into(), "w/2.5".into()),
