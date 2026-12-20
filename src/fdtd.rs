@@ -14,9 +14,10 @@
 //! - **Stability:** Δt = C / √(Σ 1/Δ²) with the Courant number C ≤ 1 (A. Taflove, M. E. Brodwin,
 //!   IEEE Trans. Microw. Theory Tech. 23, 623 (1975), doi:10.1109/TMTT.1975.1128640), the sum
 //!   over the axes the field varies along (an axis one cell long and periodic doesn't count, or
-//!   counts sin²(kΔ/2) for a Bloch phase k across it). The scheme's numerical dispersion, their
-//!   relation
-//!   sin²(ωΔt/2)/Δt² = Σ sin²(k_i Δ_i/2)/Δ_i², holds exactly.
+//!   counts sin²(kΔ/2) for a Bloch phase k across it). C ≤ 1 is the limit that holds on every
+//!   grid, not each grid's own; in f64, C = 1 itself is marginal ([`time_step`]). The scheme's
+//!   numerical dispersion in a uniform medium of index n, their relation
+//!   n² sin²(ωΔt/2)/Δt² = Σ sin²(k_i Δ_i/2)/Δ_i², holds exactly.
 //! - **Open boundaries:** the convolutional PML (J. A. Roden, S. D. Gedney, Microw. Opt.
 //!   Technol. Lett. 27, 334 (2000), doi:10.1002/1098-2760(20001205)27:5<334::AID-MOP14>3.0.CO;2-A),
 //!   the complex-frequency-shifted stretch s = κ + σ/(α − iω) (the PML of J.-P. Berenger,
@@ -130,9 +131,20 @@ impl Cpml {
 
 /// The leapfrog's time step on cells of the sizes `cells` (µm, one per axis the field varies
 /// along), at the Courant number `courant`: Δt = C/√(Σ 1/Δᵢ²) in µm/c, as [`Simulation`] takes
-/// it. C ≤ 1 is Taflove and Brodwin's stability limit ([`grid_frequency`]).
+/// it.
+///
+/// C ≤ 1 is Taflove and Brodwin's stability limit ([`grid_frequency`]), the largest that holds on
+/// every grid: above it the wavevector kᵢ = π/Δᵢ grows in vacuum, and a periodic grid with an even
+/// number of cells along every axis carries it. A grid that doesn't (walls, an odd number of cells)
+/// can have a limit of its own slightly above 1. `proofs/Photonoxide/Fdtd/Stability.lean` in the
+/// repository proves the limit for uniform media, over the reals.
+///
+/// C = 1 is marginal in f64: Δt is rounded, and can pass the exact limit by a few parts in 10¹⁶.
+/// In vacuum, with no loss, that wavevector can then grow by about 1 + 4 × 10⁻⁸ a step, 4 % over
+/// 10⁶ steps and to the field's size from round-off near 10⁹. A C a little below 1, such as
+/// 0.99, is clear of it. `proofs/Photonoxide/Fdtd/StepRounding.lean` bounds the rounding.
 pub fn time_step(cells: &[f64], courant: f64) -> f64 {
-    courant / cells.iter().map(|d| 1.0 / (d * d)).sum::<f64>().sqrt()
+    step::step_from_bound(step::yee_bound(cells), courant)
 }
 
 /// The frequency a plane wave of wavevector `k` (rad/µm) has on Yee's grid with cells `cells`
@@ -568,7 +580,8 @@ const SAMPLES: usize = 8;
 
 impl Simulation {
     /// The problem on `grid` with relative permittivity `eps(x, y, z)` (real, µm), inside
-    /// `boundaries`, stepped at the Courant number `courant` (0 < C ≤ 1).
+    /// `boundaries`, stepped at the Courant number `courant` (0 < C ≤ 1; C = 1 is marginal in
+    /// f64, see [`time_step`]).
     ///
     /// A Bloch boundary with k ≠ 0 makes the fields complex: [`Simulation::is_complex`].
     ///
@@ -739,7 +752,7 @@ impl Simulation {
         if sum == 0.0 {
             return Err(invalid("the field varies along no axis"));
         }
-        let dt = courant / sum.sqrt();
+        let dt = step::step_from_bound(sum, courant);
         let n = grid.cells();
         let eps_e = eps(&grid)?;
         let mut ca: [Vec<f64>; 3] = [vec![1.0; n], vec![1.0; n], vec![1.0; n]];
@@ -1640,6 +1653,10 @@ mod monitors_tests;
 pub(crate) mod ring;
 pub(crate) mod smoothing;
 mod sources;
+mod step;
+#[cfg(test)]
+#[path = "cases/fdtd/step_tests.rs"]
+mod step_tests;
 pub use adjoint::{Design, Term, ValueGradient};
 pub use harmonic::{Resonance, harmonic_inversion};
 pub(crate) use kernel::{Blocking, Real, Yee};

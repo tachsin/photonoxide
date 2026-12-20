@@ -155,13 +155,29 @@ conductivity is averaged over the step, which keeps the update stable for any σ
 $0 \lt C \le 1$ (Taflove and Brodwin), the sum over the axes the field varies along. An axis one
 cell long and periodic doesn't count, so a 2D problem steps at the 2D limit.
 
-**Numerical dispersion.** A plane wave on the grid travels at Taflove and Brodwin's speed:
+$C \le 1$ is the limit that holds on every grid, for a medium of index 1 or more, and no larger
+one does: above it the wavevector $k_i = \pi/\Delta_i$ grows in vacuum, and a periodic grid with
+an even number of cells along every axis carries it. A grid with walls or an odd number of cells
+doesn't, and can have a limit of its own slightly above 1.
+The Lean proofs in [proofs/](../../proofs/README.md) prove the limit for uniform media, from the
+dispersion relation below and over the real numbers.
+
+In f64 $C = 1$ itself is marginal: the rounded $\Delta t$ can pass the exact limit by a few parts
+in $10^{16}$, at which that wavevector grows by about $1 + 4 \times 10^{-8}$ a step in vacuum with
+no loss: 4 % over $10^6$ steps, and from round-off to the field's size only near $10^9$. A $C$ a
+little below 1, such as 0.99, is clear of it.
+[proofs/](../../proofs/README.md) bounds the rounding too, in a stated model of binary64: the
+rounded $\Delta t$ is at most $(C/\sqrt{b})(1 + 2^{-52})$, and below $(1 + 1.5 \cdot 2^{-53})/\sqrt{b}$
+at $C = 1$, with $b = \sum_i 1/\Delta_i^2$.
+
+**Numerical dispersion.** A plane wave on the grid, in a uniform medium of index $n$, travels at
+Taflove and Brodwin's speed:
 
 $$
-\frac{\sin^2(\omega\Delta t/2)}{\Delta t^2} = \sum_i \frac{\sin^2(k_i\Delta_i/2)}{\Delta_i^2} ,
+n^2\frac{\sin^2(\omega\Delta t/2)}{\Delta t^2} = \sum_i \frac{\sin^2(k_i\Delta_i/2)}{\Delta_i^2} ,
 $$
 
-slower than light, most along the axes. The scheme keeps this relation exactly, not
+slower than light in the medium, most along the axes. The scheme keeps this relation exactly, not
 approximately: a plane wave started on a periodic grid oscillates at its frequency to round-off
 (`fdtd/dispersion`, 3.6e-15). `fdtd::grid_frequency` evaluates it for a wavevector (complex past
 the stability limit, the root that grows), `fdtd::grid_wavenumber` solves it for the wavenumber
@@ -327,8 +343,8 @@ layers of a stack is oblique incidence, each frequency at its own angle, $\sin\t
   Total-field/scattered-field sources (plane waves, modes and beams) need real fields for now;
   a sheet of `Current` with the Bloch phase launches a plane wave instead.
 - **Stability:** along a Bloch axis one cell long, the field varies by $e^{ik\Delta}$ a cell,
-  so its part of the curl's largest eigenvalue is $(2/\Delta)^2\sin^2(k\Delta/2)$, and Δt counts
-  it so.
+  so its part of the bound on the curl-curl's eigenvalues is $(2/\Delta)^2\sin^2(k\Delta/2)$, and
+  Δt counts it so.
 - **Against FDFD:** a continuous current and a dipole restricted across two Bloch sides
   ($k_x = 1.3$, $k_y = -2.1$ rad/µm) in a lossy box settle to `Solver3d`'s Bloch field at
   $\tilde\omega$ to 2.9e-14, in a plain medium and in a dispersive one (`fdtd/bloch-fdfd`). A

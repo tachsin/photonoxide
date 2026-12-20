@@ -19,15 +19,17 @@
 //!   (a [`Waveform::analytic_spectrum`] for a current) is FDFD's Bloch field at
 //!   ω̃ = (2/Δt) sin(ωΔt/2), exactly.
 //! - **Stability:** a Bloch axis one cell long doesn't vary at k = 0, and at k ≠ 0 varies by
-//!   e^(ikΔ) a cell: its part of the curl's largest eigenvalue is (2/Δ)² sin²(kΔ/2), not
-//!   (2/Δ)², and Δt counts it so.
+//!   e^(ikΔ) a cell: its part of the bound on the curl-curl's eigenvalues is (2/Δ)² sin²(kΔ/2),
+//!   not (2/Δ)², and Δt counts it so.
 
 use super::*;
 use crate::portable;
 
 /// Σ wᵢ/Δᵢ² over the axes, wᵢ = 1 along an axis the field varies along and sin²(kΔᵢ/2) along
-/// one cell long and Bloch-periodic: the curl-curl's largest eigenvalue is 4 Σ wᵢ/Δᵢ², and
-/// Δt = C / √(Σ wᵢ/Δᵢ²).
+/// one cell long and Bloch-periodic. The curl-curl's eigenvalues are at most 4 Σ wᵢ/Δᵢ², and
+/// Δt = C / √(Σ wᵢ/Δᵢ²). The largest reaches the bound when the grid carries kᵢ = π/Δᵢ along every
+/// axis with wᵢ = 1, as a periodic axis with an even number of cells does, and is below it
+/// otherwise.
 pub(super) fn curl_bound(grid: &Grid3d, boundaries: &Boundaries) -> f64 {
     Axis::ALL
         .into_iter()
