@@ -1,11 +1,11 @@
 //! The cells of an FDTD grid of nx × ny × nz: whether (i, j, k) is one of them, its index in a
 //! field's values, (k ny + j) nx + i with i fastest, and how many there are.
 //!
-//! Integer arithmetic on `usize` and nothing else, so that it can be proved: `proofs/` extracts
-//! this file with Charon, Aeneas translates it to Lean, and the theorems there show that the
-//! index maps the grid's cells one to one onto 0..nx ny nz, without overflow once [`count`] is
-//! `Some` (proofs/README.md). Keep it free of imports and of anything but integers: the proofs'
-//! crate compiles this file alone, and a change here is proved again in the same PR.
+//! Integer arithmetic on `usize` and nothing else, so that it can be proved: Charon extracts
+//! these items from the crate (`--start-from crate::fdtd::cells`), Aeneas translates them to
+//! Lean, and the theorems in `proofs/` show that the index maps the grid's cells one to one onto
+//! 0..nx ny nz, without overflow once [`count`] is `Some` (proofs/README.md). Keep it to integers
+//! and free of imports, and make the model again (`just proofs-extract`) in the PR that changes it.
 
 /// Whether (i, j, k) is a cell of a grid of `nx` × `ny` × `nz` cells.
 pub(crate) fn inside(nx: usize, ny: usize, nz: usize, i: usize, j: usize, k: usize) -> bool {
