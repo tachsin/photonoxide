@@ -853,7 +853,7 @@ impl Simulation {
         courant: f64,
         symmetric: bool,
     ) -> Result<Simulation> {
-        let n = grid.cells();
+        let n = super::cell_count(&grid)?;
         let h = [grid.dx, grid.dy, grid.dz];
         let at = |r: usize| {
             [

@@ -95,6 +95,8 @@ cargo semver-checks check-release -p photonoxide --baseline-rev origin/main   # 
 cargo semver-checks check-release -p photonoxide        # the public API against the latest release (the release PR's check)
 just release-marks                                     # the release PR's marks: the milestone's ✅ in ROADMAP.md, README's status row, FALLBACK_MILESTONES, CHANGELOG (--at <tag>)
 just site-check                                        # after a release and a deploy: tachsin.gr's overview, roadmap and Python reference against the latest release
+just proofs                                            # the Lean proofs (proofs/README.md): Mathlib's built files fetched, then lake build
+just proofs-extract                                    # the Lean model made again from the Rust by the pinned Charon and Aeneas, in the PR that changes the Rust
 ```
 
 CI runs in tiers (issue #315). **Tier 1**, every PR, in few jobs on Linux: Lint (with MSRV, the

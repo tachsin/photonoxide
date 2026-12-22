@@ -1,0 +1,16 @@
+# The Lean proofs about photonoxide's Rust (README.md): Aeneas's Lean library (its models of
+# Rust's integers and its tactics), pinned to the Aeneas the model was made with, and Mathlib
+# through it.
+name = "photonoxide_proofs"
+defaultTargets = ["Photonoxide"]
+
+[[require]]
+name = "aeneas"
+git = "https://github.com/AeneasVerif/aeneas"
+rev = "ab0f2177190919e93e9ad19ede397c239ab229eb"
+subDir = "backends/lean"
+
+# the generated models (Photonoxide/<name>.lean) and the proofs about them
+[[lean_lib]]
+name = "Photonoxide"
+globs = ["Photonoxide.+"]

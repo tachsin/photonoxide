@@ -79,6 +79,17 @@ fn invalid(reason: impl Into<String>) -> Error {
     Error::invalid("fdtd", reason)
 }
 
+/// The number of `grid`'s cells, refused when nx ny nz is more than a `usize` counts: the
+/// fields' indices, (k ny + j) nx + i, don't overflow below it (proofs/README.md).
+fn cell_count(grid: &Grid3d) -> Result<usize> {
+    let Grid3d { nx, ny, nz, .. } = *grid;
+    cells::count(nx, ny, nz).ok_or_else(|| {
+        invalid(format!(
+            "a grid of {nx} x {ny} x {nz} cells is more than a usize counts"
+        ))
+    })
+}
+
 /// The convolutional PML's parameters, the same on every axis that has one.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Cpml {
@@ -563,10 +574,10 @@ impl Simulation {
     ///
     /// # Errors
     ///
-    /// [`Error::InvalidValue`] for an empty grid, a step that isn't positive, CPMLs that fill an
-    /// axis, CPML parameters out of range (R outside (0, 1), an order below 0, κ below 1, α or σ
-    /// negative), a Bloch wavenumber that isn't finite, a Courant number outside (0, 1], or a
-    /// permittivity that isn't finite and positive.
+    /// [`Error::InvalidValue`] for an empty grid or one of more cells than a `usize` counts, a
+    /// step that isn't positive, CPMLs that fill an axis, CPML parameters out of range (R outside
+    /// (0, 1), an order below 0, κ below 1, α or σ negative), a Bloch wavenumber that isn't
+    /// finite, a Courant number outside (0, 1], or a permittivity that isn't finite and positive.
     pub fn new(
         grid: Grid3d,
         eps: impl Fn(f64, f64, f64) -> f64,
@@ -684,7 +695,7 @@ impl Simulation {
         eps: impl FnOnce(&Grid3d) -> Result<[Vec<f64>; 3]>,
     ) -> Result<Simulation> {
         let ok = |v: f64| v.is_finite() && v > 0.0;
-        if grid.cells() == 0 || !ok(grid.dx) || !ok(grid.dy) || !ok(grid.dz) {
+        if cell_count(&grid)? == 0 || !ok(grid.dx) || !ok(grid.dy) || !ok(grid.dz) {
             return Err(invalid(format!(
                 "the grid needs cells and positive steps, got {grid:?}"
             )));
@@ -1110,18 +1121,18 @@ impl Simulation {
     }
 
     fn inside(&self, (i, j, k): (usize, usize, usize)) -> Result<()> {
-        if i < self.grid.nx && j < self.grid.ny && k < self.grid.nz {
+        let Grid3d { nx, ny, nz, .. } = self.grid;
+        if cells::inside(nx, ny, nz, i, j, k) {
             Ok(())
         } else {
             Err(invalid(format!(
-                "({i}, {j}, {k}) is outside the {} x {} x {} grid",
-                self.grid.nx, self.grid.ny, self.grid.nz
+                "({i}, {j}, {k}) is outside the {nx} x {ny} x {nz} grid"
             )))
         }
     }
 
     fn index(&self, (i, j, k): (usize, usize, usize)) -> usize {
-        (k * self.grid.ny + j) * self.grid.nx + i
+        cells::index(self.grid.nx, self.grid.ny, i, j, k)
     }
 
     /// Advances by `count` steps.
@@ -1601,6 +1612,7 @@ pub(crate) mod agreement_checks;
 mod bloch;
 #[path = "cases/fdtd/bloch_checks.rs"]
 pub(crate) mod bloch_checks;
+mod cells;
 pub(crate) mod checks;
 pub(crate) mod crystal_checks;
 #[cfg(test)]

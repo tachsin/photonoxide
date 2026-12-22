@@ -4266,7 +4266,7 @@ A. Taflove, M. Brodwin, "Numerical Solution of Steady-State Electromagnetic Scat
 - Methods pages: [fdtd.md:14](methods/fdtd.md?plain=1#L14)
 - Academy lessons: [how-fdtd-works.md:36](../academy/how-fdtd-works.md?plain=1#L36), [175](../academy/how-fdtd-works.md?plain=1#L175), [193](../academy/how-fdtd-works.md?plain=1#L193), [454](../academy/how-fdtd-works.md?plain=1#L454)
 - Validation cases: [`fdtd/dispersion`](validation.md?plain=1#L204)
-- Code: [src/fdtd.rs:15](../src/fdtd.rs#L15), [130](../src/fdtd.rs#L130), [src/validation.rs:1459](../src/validation.rs#L1459)
+- Code: [src/fdtd.rs:15](../src/fdtd.rs#L15), [141](../src/fdtd.rs#L141), [src/validation.rs:1459](../src/validation.rs#L1459)
 
 #### Taillaert et al. 2002
 
