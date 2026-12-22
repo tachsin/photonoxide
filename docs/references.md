@@ -2,7 +2,7 @@
 
 <!-- Written by `photonoxide references --write` (or `just references`) from docs/references.yaml and the citations in the repository: edit those, not this page. -->
 
-Every paper, book and data set photonoxide cites, with every place in the repository that cites it, by file and line. 653 sources, 644 with a DOI and 9 without, are cited at 4020 places in 478 files. The sources are listed by their first author; [references-by-file.md](references-by-file.md) lists each methods page, lesson, example and source file with the sources it cites, and the [validation report](validation.md) gives each case's source on its row. How to cite a source is in [CONTRIBUTING.md](../CONTRIBUTING.md#citing-a-source); the list of sources is [references.yaml](references.yaml).
+Every paper, book and data set photonoxide cites, with every place in the repository that cites it, by file and line. 653 sources, 644 with a DOI and 9 without, are cited at 4035 places in 480 files. The sources are listed by their first author; [references-by-file.md](references-by-file.md) lists each methods page, lesson, example and source file with the sources it cites, and the [validation report](validation.md) gives each case's source on its row. How to cite a source is in [CONTRIBUTING.md](../CONTRIBUTING.md#citing-a-source); the list of sources is [references.yaml](references.yaml).
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z)
 
@@ -306,7 +306,7 @@ W. Asavanant, Y. Shiozawa, S. Yokoyama, B. Charoensombutamon, H. Emura, R. N. Al
 
 M. Bahadori, K. Bergman, M. Nikdast, S. Rumley, L. Y. Dai, N. Janosik, T. Van Vaerenbergh, A. Gazman, Q. Cheng, R. Polster, "Design Space Exploration of Microring Resonators in Silicon Photonic Interconnects: Impact of the Ring Curvature", J. Lightwave Technol. 36, 2767 (2018). [doi:10.1109/JLT.2018.2821359](https://doi.org/10.1109/JLT.2018.2821359)
 
-- Methods pages: [fdtd.md:1177](methods/fdtd.md?plain=1#L1177)
+- Methods pages: [fdtd.md:1193](methods/fdtd.md?plain=1#L1193)
 
 #### Bai and Demmel 1993
 
@@ -407,7 +407,7 @@ J.-P. Berenger, "A perfectly matched layer for the absorption of electromagnetic
 
 - Methods pages: [fdtd.md:18](methods/fdtd.md?plain=1#L18)
 - Academy lessons: [how-fdtd-works.md:48](../academy/how-fdtd-works.md?plain=1#L48), [240](../academy/how-fdtd-works.md?plain=1#L240), [269](../academy/how-fdtd-works.md?plain=1#L269), [457](../academy/how-fdtd-works.md?plain=1#L457)
-- Code: [src/fdtd.rs:23](../src/fdtd.rs#L23)
+- Code: [src/fdtd.rs:24](../src/fdtd.rs#L24)
 - Other documents: [ROADMAP.md:737](../ROADMAP.md?plain=1#L737)
 
 #### Berseth et al. 1992
@@ -517,7 +517,7 @@ W. Bogaerts, P. Dumon, D. Van Thourhout, R. Baets, "Low-loss, low-cross-talk cro
 
 W. Bogaerts, P. De Heyn, T. Van Vaerenbergh, K. De Vos, S. Kumar Selvaraja, T. Claes, P. Dumon, P. Bienstman, D. Van Thourhout, R. Baets, "Silicon microring resonators", Laser & Photonics Reviews 6, 47 (2011). [doi:10.1002/lpor.201100017](https://doi.org/10.1002/lpor.201100017)
 
-- Methods pages: [circuit-adjoint.md:14](methods/circuit-adjoint.md?plain=1#L14), [circuits.md:10](methods/circuits.md?plain=1#L10), [compact.md:16](methods/compact.md?plain=1#L16), [components.md:8](methods/components.md?plain=1#L8), [devices.md:10](methods/devices.md?plain=1#L10), [fdtd.md:1176](methods/fdtd.md?plain=1#L1176), [optimization.md:8](methods/optimization.md?plain=1#L8), [95](methods/optimization.md?plain=1#L95)
+- Methods pages: [circuit-adjoint.md:14](methods/circuit-adjoint.md?plain=1#L14), [circuits.md:10](methods/circuits.md?plain=1#L10), [compact.md:16](methods/compact.md?plain=1#L16), [components.md:8](methods/components.md?plain=1#L8), [devices.md:10](methods/devices.md?plain=1#L10), [fdtd.md:1192](methods/fdtd.md?plain=1#L1192), [optimization.md:8](methods/optimization.md?plain=1#L8), [95](methods/optimization.md?plain=1#L95)
 - Academy lessons: [mach-zehnder.md:88](../academy/mach-zehnder.md?plain=1#L88), [144](../academy/mach-zehnder.md?plain=1#L144), [ring-resonator.md:85](../academy/ring-resonator.md?plain=1#L85), [125](../academy/ring-resonator.md?plain=1#L125), [152](../academy/ring-resonator.md?plain=1#L152), [480](../academy/ring-resonator.md?plain=1#L480), [587](../academy/ring-resonator.md?plain=1#L587)
 - Validation cases: [`circuit/ring-all-pass-bogaerts`](validation.md?plain=1#L278), [`circuit/ring-add-drop-bogaerts`](validation.md?plain=1#L279), [`circuit/ring-fsr-bogaerts`](validation.md?plain=1#L280), [`components/ring-all-pass-bogaerts`](validation.md?plain=1#L290), [`components/ring-add-drop-bogaerts`](validation.md?plain=1#L291), [`components/ring-extremes-bogaerts`](validation.md?plain=1#L292), [`components/ring-linewidth-bogaerts`](validation.md?plain=1#L293), [`components/ring-fsr-fdfd`](validation.md?plain=1#L294), [`device/ring-closed-forms`](validation.md?plain=1#L311), [`device/ring-fsr`](validation.md?plain=1#L322), [`device/ring-q-bogaerts`](validation.md?plain=1#L327), [`device/compact-ring-closed-form`](validation.md?plain=1#L352), [`compact/vf-ring-allpass`](validation.md?plain=1#L382), [`nonlinear/ring-add-drop-build-up`](validation.md?plain=1#L883)
 - Examples: [README.md:55](../examples/README.md?plain=1#L55), [61](../examples/README.md?plain=1#L61), [80](../examples/README.md?plain=1#L80), [circuit_fit.rs:7](../examples/circuit_fit.rs#L7), [circuit_ring_critical.rs:5](../examples/circuit_ring_critical.rs#L5), [optimize_ring_pareto.rs:6](../examples/optimize_ring_pareto.rs#L6), [ring_liu_poon.rs:40](../examples/ring_liu_poon.rs#L40), [ring_q_factor.rs:5](../examples/ring_q_factor.rs#L5), [python/examples/README.md:29](../python/examples/README.md?plain=1#L29), [python/examples/_ring.py:3](../python/examples/_ring.py#L3), [python/examples/ring_fsr.py:5](../python/examples/ring_fsr.py#L5), [python/examples/touchstone_ring.py:5](../python/examples/touchstone_ring.py#L5)
@@ -2548,7 +2548,7 @@ C. M. Lalau-Keraly, S. Bhargava, O. D. Miller, E. Yablonovitch, "Adjoint shape o
 - Academy lessons: [fdfd-and-adjoints.md:103](../academy/fdfd-and-adjoints.md?plain=1#L103), [485](../academy/fdfd-and-adjoints.md?plain=1#L485), [500](../academy/fdfd-and-adjoints.md?plain=1#L500), [774](../academy/fdfd-and-adjoints.md?plain=1#L774)
 - Validation cases: [`fdtd/adjoint-modes`](validation.md?plain=1#L269), [`fdtd/adjoint-backward-mode`](validation.md?plain=1#L275), [`topology/level-set-circle`](validation.md?plain=1#L990)
 - Examples: [README.md:65](../examples/README.md?plain=1#L65), [optimize_ybranch.rs:9](../examples/optimize_ybranch.rs#L9)
-- Code: [src/cases/topology/checks.rs:180](../src/cases/topology/checks.rs#L180), [src/fdtd.rs:56](../src/fdtd.rs#L56), [src/fdtd/adjoint.rs:27](../src/fdtd/adjoint.rs#L27), [src/fdtd/adjoint_checks.rs:544](../src/fdtd/adjoint_checks.rs#L544), [src/topology/level.rs:12](../src/topology/level.rs#L12), [src/validation.rs:1914](../src/validation.rs#L1914), [1956](../src/validation.rs#L1956)
+- Code: [src/cases/topology/checks.rs:180](../src/cases/topology/checks.rs#L180), [src/fdtd.rs:57](../src/fdtd.rs#L57), [src/fdtd/adjoint.rs:27](../src/fdtd/adjoint.rs#L27), [src/fdtd/adjoint_checks.rs:544](../src/fdtd/adjoint_checks.rs#L544), [src/topology/level.rs:12](../src/topology/level.rs#L12), [src/validation.rs:1914](../src/validation.rs#L1914), [1956](../src/validation.rs#L1956)
 - Other documents: [ROADMAP.md:780](../ROADMAP.md?plain=1#L780), [docs/plans/optimization.md:589](plans/optimization.md?plain=1#L589)
 
 #### Lam 1987
@@ -2765,7 +2765,7 @@ V. Liu, S. Fan, "S4 : A free electromagnetic solver for layered periodic structu
 
 Z. Liu, J. K. S. Poon, "Comparison of Lumerical FDTD and Tidy3D for three-dimensional FDTD simulations of passive silicon photonic components", Opt. Continuum 4, 2427 (2025). [doi:10.1364/OPTCON.572107](https://doi.org/10.1364/OPTCON.572107)
 
-- Methods pages: [fdtd.md:52](methods/fdtd.md?plain=1#L52), [1075](methods/fdtd.md?plain=1#L1075)
+- Methods pages: [fdtd.md:52](methods/fdtd.md?plain=1#L52), [1091](methods/fdtd.md?plain=1#L1091)
 - Academy lessons: [crossings-and-converters.md:84](../academy/crossings-and-converters.md?plain=1#L84), [109](../academy/crossings-and-converters.md?plain=1#L109), [669](../academy/crossings-and-converters.md?plain=1#L669), [directional-coupler.md:112](../academy/directional-coupler.md?plain=1#L112), [406](../academy/directional-coupler.md?plain=1#L406), [523](../academy/directional-coupler.md?plain=1#L523), [mmi.md:41](../academy/mmi.md?plain=1#L41), [455](../academy/mmi.md?plain=1#L455), [511](../academy/mmi.md?plain=1#L511)
 - Examples: [README.md:89](../examples/README.md?plain=1#L89), [coupler_liu_poon.rs:5](../examples/coupler_liu_poon.rs#L5), [crossing_liu_poon.rs:5](../examples/crossing_liu_poon.rs#L5), [mmi_liu_poon.rs:5](../examples/mmi_liu_poon.rs#L5), [mode_converter_liu_poon.rs:5](../examples/mode_converter_liu_poon.rs#L5), [pdk/mod.rs:7](../examples/pdk/mod.rs#L7), [ring_liu_poon.rs:5](../examples/ring_liu_poon.rs#L5), [splitter_rotator_liu_poon.rs:5](../examples/splitter_rotator_liu_poon.rs#L5)
 
@@ -2946,10 +2946,10 @@ I. H. Malitson, "Interspecimen Comparison of the Refractive Index of Fused Silic
 
 V. A. Mandelshtam, H. S. Taylor, "Harmonic inversion of time signals and its applications", The Journal of Chemical Physics 107, 6756 (1997). [doi:10.1063/1.475324](https://doi.org/10.1063/1.475324)
 
-- Methods pages: [bodies.md:14](methods/bodies.md?plain=1#L14), [fdtd.md:22](methods/fdtd.md?plain=1#L22), [888](methods/fdtd.md?plain=1#L888)
+- Methods pages: [bodies.md:14](methods/bodies.md?plain=1#L14), [fdtd.md:22](methods/fdtd.md?plain=1#L22), [904](methods/fdtd.md?plain=1#L904)
 - Academy lessons: [how-fdtd-works.md:54](../academy/how-fdtd-works.md?plain=1#L54), [443](../academy/how-fdtd-works.md?plain=1#L443), [462](../academy/how-fdtd-works.md?plain=1#L462), [photonic-crystals.md:38](../academy/photonic-crystals.md?plain=1#L38), [264](../academy/photonic-crystals.md?plain=1#L264), [475](../academy/photonic-crystals.md?plain=1#L475)
 - Validation cases: [`fdtd/harmonic-inversion`](validation.md?plain=1#L251)
-- Code: [src/fdtd.rs:51](../src/fdtd.rs#L51), [src/fdtd/harmonic.rs:3](../src/fdtd/harmonic.rs#L3), [src/validation.rs:1788](../src/validation.rs#L1788)
+- Code: [src/fdtd.rs:52](../src/fdtd.rs#L52), [src/fdtd/harmonic.rs:3](../src/fdtd/harmonic.rs#L3), [src/validation.rs:1788](../src/validation.rs#L1788)
 - Other documents: [ROADMAP.md:743](../ROADMAP.md?plain=1#L743)
 
 #### Manolatou et al. 1999
@@ -3088,10 +3088,10 @@ P. Micikevicius, "3D finite difference computation on GPUs using CUDA", Proceedi
 
 G. Mie, "Beiträge zur Optik trüber Medien, speziell kolloidaler Metallösungen", Annalen der Physik 330, 377 (1908). [doi:10.1002/andp.19083300302](https://doi.org/10.1002/andp.19083300302)
 
-- Methods pages: [fdtd.md:8](methods/fdtd.md?plain=1#L8), [940](methods/fdtd.md?plain=1#L940)
+- Methods pages: [fdtd.md:8](methods/fdtd.md?plain=1#L8), [956](methods/fdtd.md?plain=1#L956)
 - Academy lessons: [plasmonics.md:40](../academy/plasmonics.md?plain=1#L40), [71](../academy/plasmonics.md?plain=1#L71), [326](../academy/plasmonics.md?plain=1#L326), [545](../academy/plasmonics.md?plain=1#L545)
 - Validation cases: [`fdtd/mie-table`](validation.md?plain=1#L254), [`fdtd/mie-sphere`](validation.md?plain=1#L257)
-- Code: [src/fdtd.rs:60](../src/fdtd.rs#L60), [src/fdtd/mie.rs:2](../src/fdtd/mie.rs#L2), [src/validation.rs:1809](../src/validation.rs#L1809), [1830](../src/validation.rs#L1830), [studio/src-tauri/src/charts/plasmon.rs:884](../studio/src-tauri/src/charts/plasmon.rs#L884)
+- Code: [src/fdtd.rs:61](../src/fdtd.rs#L61), [src/fdtd/mie.rs:2](../src/fdtd/mie.rs#L2), [src/validation.rs:1809](../src/validation.rs#L1809), [1830](../src/validation.rs#L1830), [studio/src-tauri/src/charts/plasmon.rs:884](../studio/src-tauri/src/charts/plasmon.rs#L884)
 - Other documents: [ROADMAP.md:761](../ROADMAP.md?plain=1#L761)
 
 #### Miller 1964
@@ -3278,7 +3278,7 @@ M. Okoniewaki, M. Mrozowski, M. Stuchly, "Simple treatment of multi-term dispers
 - Academy lessons: [how-fdtd-works.md:60](../academy/how-fdtd-works.md?plain=1#L60), [410](../academy/how-fdtd-works.md?plain=1#L410), [460](../academy/how-fdtd-works.md?plain=1#L460), [plasmonics.md:52](../academy/plasmonics.md?plain=1#L52), [517](../academy/plasmonics.md?plain=1#L517), [551](../academy/plasmonics.md?plain=1#L551)
 - Validation cases: [`fdtd/ade-fdfd`](validation.md?plain=1#L219)
 - Examples: [README.md:84](../examples/README.md?plain=1#L84), [lorentz_okoniewski.rs:6](../examples/lorentz_okoniewski.rs#L6)
-- Code: [src/fdtd.rs:37](../src/fdtd.rs#L37), [src/fdtd/media.rs:8](../src/fdtd/media.rs#L8), [src/validation.rs:1564](../src/validation.rs#L1564)
+- Code: [src/fdtd.rs:38](../src/fdtd.rs#L38), [src/fdtd/media.rs:8](../src/fdtd/media.rs#L8), [src/validation.rs:1564](../src/validation.rs#L1564)
 
 #### Olver et al. 2010
 
@@ -3311,11 +3311,11 @@ A. F. Oskooi, C. Kottke, S. G. Johnson, "Accurate finite-difference time-domain 
 
 A. F. Oskooi, D. Roundy, M. Ibanescu, P. Bermel, J. Joannopoulos, S. G. Johnson, "Meep: A flexible free-software package for electromagnetic simulations by the FDTD method", Computer Physics Communications 181, 687 (2010). [doi:10.1016/j.cpc.2009.11.008](https://doi.org/10.1016/j.cpc.2009.11.008)
 
-- Methods pages: [conventions.md:8](methods/conventions.md?plain=1#L8), [fdfd-ports.md:10](methods/fdfd-ports.md?plain=1#L10), [fdtd.md:40](methods/fdtd.md?plain=1#L40), [1053](methods/fdtd.md?plain=1#L1053)
+- Methods pages: [conventions.md:8](methods/conventions.md?plain=1#L8), [fdfd-ports.md:10](methods/fdfd-ports.md?plain=1#L10), [fdtd.md:40](methods/fdtd.md?plain=1#L40), [1069](methods/fdtd.md?plain=1#L1069)
 - Academy lessons: [how-fdtd-works.md:84](../academy/how-fdtd-works.md?plain=1#L84), [302](../academy/how-fdtd-works.md?plain=1#L302), [466](../academy/how-fdtd-works.md?plain=1#L466)
 - Validation cases: [`fdtd/spectrum`](validation.md?plain=1#L210), [`fdtd/meep-pml-rates`](validation.md?plain=1#L260)
 - Examples: [README.md:86](../examples/README.md?plain=1#L86), [bump_oskooi.rs:6](../examples/bump_oskooi.rs#L6), [pml_oskooi.rs:6](../examples/pml_oskooi.rs#L6)
-- Code: [src/fdtd.rs:43](../src/fdtd.rs#L43), [src/fdtd/meep_checks.rs:2](../src/fdtd/meep_checks.rs#L2), [src/fdtd/sources.rs:9](../src/fdtd/sources.rs#L9), [src/units.rs:8](../src/units.rs#L8), [src/validation.rs:1501](../src/validation.rs#L1501), [1851](../src/validation.rs#L1851)
+- Code: [src/fdtd.rs:44](../src/fdtd.rs#L44), [src/fdtd/meep_checks.rs:2](../src/fdtd/meep_checks.rs#L2), [src/fdtd/sources.rs:9](../src/fdtd/sources.rs#L9), [src/units.rs:8](../src/units.rs#L8), [src/validation.rs:1501](../src/validation.rs#L1501), [1851](../src/validation.rs#L1851)
 - Other documents: [ROADMAP.md:742](../ROADMAP.md?plain=1#L742), [docs/plans/performance.md:590](plans/performance.md?plain=1#L590)
 
 ### P
@@ -3792,7 +3792,7 @@ J. A. Roden, S. D. Gedney, "Convolution PML (CPML): An efficient FDTD implementa
 - Methods pages: [fdtd-adjoint.md:14](methods/fdtd-adjoint.md?plain=1#L14), [fdtd.md:26](methods/fdtd.md?plain=1#L26)
 - Academy lessons: [how-fdtd-works.md:66](../academy/how-fdtd-works.md?plain=1#L66)
 - Examples: [README.md:82](../examples/README.md?plain=1#L82), [cpml_roden_gedney.rs:5](../examples/cpml_roden_gedney.rs#L5)
-- Code: [src/fdtd.rs:21](../src/fdtd.rs#L21), [src/validation/gpu.rs:249](../src/validation/gpu.rs#L249)
+- Code: [src/fdtd.rs:22](../src/fdtd.rs#L22), [src/validation/gpu.rs:249](../src/validation/gpu.rs#L249)
 - Other documents: [ROADMAP.md:738](../ROADMAP.md?plain=1#L738), [docs/validation-gpu.md:22](validation-gpu.md?plain=1#L22)
 
 #### Rumpf 2012
@@ -4266,7 +4266,8 @@ A. Taflove, M. Brodwin, "Numerical Solution of Steady-State Electromagnetic Scat
 - Methods pages: [fdtd.md:14](methods/fdtd.md?plain=1#L14)
 - Academy lessons: [how-fdtd-works.md:36](../academy/how-fdtd-works.md?plain=1#L36), [175](../academy/how-fdtd-works.md?plain=1#L175), [193](../academy/how-fdtd-works.md?plain=1#L193), [454](../academy/how-fdtd-works.md?plain=1#L454)
 - Validation cases: [`fdtd/dispersion`](validation.md?plain=1#L204)
-- Code: [src/fdtd.rs:15](../src/fdtd.rs#L15), [141](../src/fdtd.rs#L141), [src/validation.rs:1459](../src/validation.rs#L1459)
+- Code: [proofs/Photonoxide/Fdtd/Stability.lean:10](../proofs/Photonoxide/Fdtd/Stability.lean#L10), [63](../proofs/Photonoxide/Fdtd/Stability.lean#L63), [73](../proofs/Photonoxide/Fdtd/Stability.lean#L73), [85](../proofs/Photonoxide/Fdtd/Stability.lean#L85), [94](../proofs/Photonoxide/Fdtd/Stability.lean#L94), [109](../proofs/Photonoxide/Fdtd/Stability.lean#L109), [141](../proofs/Photonoxide/Fdtd/Stability.lean#L141), [180](../proofs/Photonoxide/Fdtd/Stability.lean#L180), [209](../proofs/Photonoxide/Fdtd/Stability.lean#L209), [222](../proofs/Photonoxide/Fdtd/Stability.lean#L222), [238](../proofs/Photonoxide/Fdtd/Stability.lean#L238), [254](../proofs/Photonoxide/Fdtd/Stability.lean#L254), [267](../proofs/Photonoxide/Fdtd/Stability.lean#L267), [290](../proofs/Photonoxide/Fdtd/Stability.lean#L290), [src/fdtd.rs:15](../src/fdtd.rs#L15), [153](../src/fdtd.rs#L153), [src/validation.rs:1459](../src/validation.rs#L1459)
+- Other documents: [proofs/README.md:53](../proofs/README.md?plain=1#L53)
 
 #### Taillaert et al. 2002
 
@@ -4448,7 +4449,7 @@ K. Umashankar, A. Taflove, "A Novel Method to Analyze Electromagnetic Scattering
 - Academy lessons: [how-fdtd-works.md:42](../academy/how-fdtd-works.md?plain=1#L42), [326](../academy/how-fdtd-works.md?plain=1#L326), [455](../academy/how-fdtd-works.md?plain=1#L455)
 - Validation cases: [`fdtd/tfsf-leakage`](validation.md?plain=1#L211), [`fdtd/mode-source-fdfd`](validation.md?plain=1#L213)
 - Examples: [README.md:83](../examples/README.md?plain=1#L83), [tfsf_square_cylinder.rs:6](../examples/tfsf_square_cylinder.rs#L6)
-- Code: [src/fdtd.rs:45](../src/fdtd.rs#L45), [src/fdtd/sources.rs:11](../src/fdtd/sources.rs#L11), [src/validation.rs:1508](../src/validation.rs#L1508), [1522](../src/validation.rs#L1522)
+- Code: [src/fdtd.rs:46](../src/fdtd.rs#L46), [src/fdtd/sources.rs:11](../src/fdtd/sources.rs#L11), [src/validation.rs:1508](../src/validation.rs#L1508), [1522](../src/validation.rs#L1522)
 
 ### V
 

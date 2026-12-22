@@ -206,8 +206,9 @@ checks their rows (and the report's head and list of cases); the release PR chec
     tests. No Python helper scripts, no reference implementations,
     nothing else in Python, anywhere else.
   - Lean only in `proofs/`: the models Aeneas generates and the proofs about them (the next
-    rule). Nothing else in Lean, and nothing in `proofs/` that the library or the program builds
-    or runs.
+    rule), and proofs of a method's mathematics (over the reals, or over a stated model of
+    floating-point rounding), each naming the Rust it backs. Nothing else in Lean, and nothing in
+    `proofs/` that the library or the program builds or runs.
   - The library stays Rust only. The bindings wrap its façade, a small module of plain types, not
     the rest of the API.
   - The binding crate writes no `unsafe` itself, and keeps `#![forbid(unsafe_code)]`: PyO3 needs
